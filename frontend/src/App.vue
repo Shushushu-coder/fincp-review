@@ -62,6 +62,7 @@
         :folder-name="folderName"
         :folder-sessions="folderSessions"
         :locked="auditing"
+        :public-demo="bootstrap?.public_demo"
         @clear-anchor="copilotFocusedFindingId = null"
         @focus-finding="copilotFocusedFindingId = $event"
         @select-finding="selectFromCard"

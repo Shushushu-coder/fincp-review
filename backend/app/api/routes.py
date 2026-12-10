@@ -130,6 +130,7 @@ def submit_and_audit(req: SubmissionCreateRequest, request: Request) -> dict:
             bundle=bundle,
             provider=provider,
             req=req,
+            demo_rule_only=request.app.state.public_demo and provider is None,
         )
     except SubmissionValidationError as exc:
         raise HTTPException(
@@ -144,9 +145,9 @@ def submit_and_audit(req: SubmissionCreateRequest, request: Request) -> dict:
 def upload_txt_and_audit(
     request: Request,
     file: UploadFile = File(...),
-    title: str = Form("上传营销文案送审稿"),
-    applicant_dept: str = Form("总行零售信贷部"),
-    channel_desc: str = Form("手机银行 App / 微信公众号推文"),
+    title: str = Form("上传营销文案送审稿", max_length=200),
+    applicant_dept: str = Form("总行零售信贷部", max_length=100),
+    channel_desc: str = Form("手机银行 App / 微信公众号推文", max_length=150),
 ) -> dict:
     filename = file.filename or "uploaded.txt"
     if not filename.lower().endswith(".txt"):
@@ -164,7 +165,7 @@ def upload_txt_and_audit(
     try:
         decoded_text = _decode_uploaded_txt(raw_bytes)
         req = SubmissionCreateRequest(
-            title=title.strip() or filename,
+            title=title.strip() or filename[:200],
             applicant_dept=applicant_dept.strip() or "总行零售信贷部",
             channel_desc=channel_desc.strip() or "手机银行 App / 微信公众号推文",
             source_type="upload_txt",
@@ -188,6 +189,7 @@ def upload_txt_and_audit(
                 bundle=bundle,
                 provider=provider,
                 req=req,
+                demo_rule_only=request.app.state.public_demo,
             )
         finally:
             conn.close()

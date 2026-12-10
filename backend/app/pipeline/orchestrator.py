@@ -103,6 +103,7 @@ def execute_audit_pipeline(
     provider: LLMProvider | None,
     req: SubmissionCreateRequest,
     kb_snapshot_id_override: str | None = None,
+    demo_rule_only: bool = False,
 ) -> dict[str, Any]:
     """
     Unified audit orchestrator shared by the online workbench and offline EvalRunner.
@@ -152,7 +153,7 @@ def execute_audit_pipeline(
         requested_model = provider.default_model if provider else settings.deepseek_model
         applied_threshold = 0.0
     else:
-        requested_model = provider.default_model if provider else settings.deepseek_model
+        requested_model = "none" if demo_rule_only else (provider.default_model if provider else settings.deepseek_model)
         applied_threshold = bundle.scene.confidence_threshold
 
     create_execution_record(
@@ -258,7 +259,14 @@ def execute_audit_pipeline(
             {"signal_count": l2_count, "signals": [s.model_dump() for s in rule_signals]},
         )
 
-        if provider is None:
+        if demo_rule_only:
+            findings = build_rule_only_findings(
+                execution_id=execution_id,
+                raw_text=canonical.raw_text,
+                bundle=bundle,
+                rule_signals=rule_signals,
+            )
+        elif provider is None:
             degraded_mode = True
             task_status = "degraded_fallback"
             error_code = "LLM_PROVIDER_MISSING"

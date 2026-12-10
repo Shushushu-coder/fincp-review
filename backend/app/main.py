@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import asyncio
 import os
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import AsyncIterator
@@ -89,10 +90,17 @@ def create_app(
                 app_instance.state.llm_provider = None
                 app_instance.state.copilot_provider = None
                 app_instance.state.demo_replay = replay
-                app_instance.state.demo_workspaces = DemoWorkspaces(
+                workspaces = DemoWorkspaces(
                     baseline, root_path, os.getenv("FINCP_DEMO_INSECURE_COOKIE") != "1",
                 )
-                yield
+                app_instance.state.demo_workspaces = workspaces
+                cleanup = asyncio.create_task(workspaces.clean_periodically())
+                try:
+                    yield
+                finally:
+                    cleanup.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await cleanup
             return
 
         kb_bundle, provider, copilot_provider, ai_config = bootstrap_runtime(settings, llm_provider_override)

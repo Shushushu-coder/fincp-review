@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import secrets
 import shutil
@@ -79,6 +80,7 @@ def demo_copilot(execution: dict, findings: list[dict], focused: dict | None) ->
 class Visitor:
     settings: Settings
     expires: float
+    last_seen: float
     active_requests: int = 0
     submissions: int = 0
     mutations: int = 0
@@ -93,12 +95,47 @@ class DemoWorkspaces:
     max_submissions = 24
     max_mutations = 240
     max_body_bytes = 128 * 1024
+    admissions_per_minute = 30
+    idle_eviction_seconds = 300
 
     def __init__(self, baseline: Settings, root: Path, secure_cookie: bool):
         self.baseline = baseline
         self.root = root
         self.secure_cookie = secure_cookie
         self.visitors: dict[str, Visitor] = {}
+        self.admission_budget = float(self.admissions_per_minute)
+        self.budget_updated = time.monotonic()
+
+    def remove(self, token: str) -> None:
+        shutil.rmtree(self.visitors[token].settings.data_dir)
+        del self.visitors[token]
+
+    def remove_expired(self, now: float) -> None:
+        for token, visitor in tuple(self.visitors.items()):
+            if visitor.expires <= now and not visitor.active_requests:
+                self.remove(token)
+
+    async def clean_periodically(self) -> None:
+        while True:
+            await asyncio.sleep(30)
+            self.remove_expired(time.monotonic())
+
+    def admit(self, now: float) -> bool:
+        rate = self.admissions_per_minute / 60
+        self.admission_budget = min(self.admissions_per_minute, self.admission_budget + (now - self.budget_updated) * rate)
+        self.budget_updated = now
+        if self.admission_budget < 1:
+            return False
+        if len(self.visitors) >= self.max_visitors:
+            idle = [
+                (visitor.last_seen, token) for token, visitor in self.visitors.items()
+                if not visitor.active_requests and now - visitor.last_seen >= self.idle_eviction_seconds
+            ]
+            if not idle:
+                return False
+            self.remove(min(idle)[1])
+        self.admission_budget -= 1
+        return True
 
     async def dispatch(self, request: Request, call_next):
         path = request.url.path
@@ -115,21 +152,22 @@ class DemoWorkspaces:
 
         now = time.monotonic()
         token = request.cookies.get(self.cookie)
-        for key, visitor in tuple(self.visitors.items()):
-            if visitor.expires <= now and not visitor.active_requests:
-                shutil.rmtree(visitor.settings.data_dir)
-                del self.visitors[key]
+        self.remove_expired(now)
 
         visitor = self.visitors.get(token) if token else None
-        created = visitor is None
+        created = visitor is None or visitor.expires <= now
         if created:
             if path != "/api/bootstrap" or request.method != "GET":
                 if path == "/api/sessions" and request.method == "GET":
                     return JSONResponse({"sessions": []}, headers={"Cache-Control": "no-store"})
                 status = 404 if request.method == "GET" else 403
                 return JSONResponse({"detail": "请从演示首页开始或刷新页面"}, status_code=status)
-            if len(self.visitors) >= self.max_visitors:
-                return JSONResponse({"detail": "演示人数已达上限，请稍后重试"}, status_code=503)
+            if not self.admit(now):
+                return JSONResponse(
+                    {"detail": "演示服务繁忙，请稍后刷新重试"},
+                    status_code=503,
+                    headers={"Retry-After": "30"},
+                )
             token = secrets.token_urlsafe(24)
             folder = self.root / token
             folder.mkdir()
@@ -140,7 +178,7 @@ class DemoWorkspaces:
                 traces_dir=folder / "traces",
             )
             shutil.copyfile(self.baseline.db_path, settings.db_path)
-            visitor = Visitor(settings=settings, expires=now + self.lifetime)
+            visitor = Visitor(settings=settings, expires=now + self.lifetime, last_seen=now)
             self.visitors[token] = visitor
 
         assert visitor is not None
@@ -154,6 +192,7 @@ class DemoWorkspaces:
             visitor.submissions += 1
 
         request.state.demo_settings = visitor.settings
+        visitor.last_seen = now
         visitor.active_requests += 1
         try:
             response = await call_next(request)

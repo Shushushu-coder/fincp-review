@@ -3,8 +3,9 @@
     <!-- Top Utility Bar -->
     <header class="cp-header">
       <div class="cp-title-wrap">
-        <h2>AI 合规研判助手</h2>
-        <span class="adv-badge" title="采用独立于初筛的对抗复核视角，辅助检验误报并润色整改措辞">独立复核</span>
+        <h2>{{ publicDemo ? '演示研判助手' : 'AI 合规研判助手' }}</h2>
+        <span v-if="publicDemo" class="adv-badge">预置说明</span>
+        <span v-else class="adv-badge" title="采用独立于初筛的对抗复核视角，辅助检验误报并润色整改措辞">独立复核</span>
       </div>
       <div class="cp-tools">
         <el-popover v-model:visible="historyOpen" placement="bottom-end" :width="280" trigger="click">
@@ -327,6 +328,7 @@ const props = defineProps<{
   folderName: string
   folderSessions: SessionMeta[]
   locked: boolean
+  publicDemo?: boolean
 }>()
 
 const emit = defineEmits<{

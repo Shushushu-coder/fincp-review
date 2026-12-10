@@ -40,7 +40,7 @@
         <path d="M5.2 7.6c.8-1.3 1.9-2.4 3.2-3.2" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" fill="none" />
         <circle cx="12" cy="12" r="2.2" fill="#4f46e5" />
       </svg>
-      <span>AI 研判助手</span>
+      <span>{{ publicDemo ? '演示研判助手' : 'AI 研判助手' }}</span>
     </button>
   </header>
 </template>

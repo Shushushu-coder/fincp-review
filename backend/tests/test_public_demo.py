@@ -50,5 +50,6 @@ def test_public_demo_replays_only_the_trusted_preset_and_isolates_visitors():
         payload["source_type"] = "paste"
         payload["materials"] = [{"content_text": "本行自营消费贷款开放线上申请，低门槛、秒到账，借款流程以手机银行页面为准。"}]
         ruled = visitor.post("/api/submissions/audit", json=payload).json()
-        assert ruled["execution"]["degraded_mode"]
+        assert not ruled["execution"]["degraded_mode"]
+        assert ruled["execution"]["requested_model"] == "none"
         assert ruled["execution"]["response_model"] is None
