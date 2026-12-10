@@ -4,5 +4,3 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /healthz
-    domains:
-      - fincp.shucubed.xyz
