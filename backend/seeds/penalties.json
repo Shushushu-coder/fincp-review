@@ -1,0 +1,57 @@
+[
+  {
+    "penalty_id": "PEN-06",
+    "decision_doc_no": "消保专项行政处罚公开表（2024-2025）",
+    "penalized_entity": "海尔消费金融有限公司",
+    "authority": "国家金融监督管理总局地方派出机构",
+    "public_date": "2025-01",
+    "penalty_amount_wanyuan": 200.0,
+    "violation_facts": "因“营销宣传存在夸大误导，催收行为不当，贷后管理不尽职，侵犯消费者知情权”等多项侵害消费者权益违规事实，机构与相关责任人被实施“双罚”，合计罚没超200万元。",
+    "business_scopes": ["retail_loan", "network_marketing"],
+    "related_clause_ids": ["REG-01-ART22", "REG-01-ART23", "REG-06-ART10-P7"]
+  },
+  {
+    "penalty_id": "PEN-07",
+    "decision_doc_no": "2025年度商业银行消保处罚典型事由汇总",
+    "penalized_entity": "多家商业银行分支机构（消保专项通报）",
+    "authority": "国家金融监督管理总局及各省监管局",
+    "public_date": "2025-12",
+    "penalty_amount_wanyuan": null,
+    "violation_facts": "高频消保处罚原文案由包括：“产品销售不合规”“服务收费不合规/质价不符”“夸大产品收益、隐瞒产品风险”“未充分履行告知义务”。",
+    "business_scopes": ["general_banking_cp", "retail_loan", "network_marketing"],
+    "related_clause_ids": ["REG-01-ART10", "REG-01-ART22", "REG-01-ART23", "REG-01-ART24", "REG-06-ART08"]
+  },
+  {
+    "penalty_id": "PEN-02",
+    "decision_doc_no": "金罚决字〔2024〕34号",
+    "penalized_entity": "招银理财有限责任公司",
+    "authority": "国家金融监督管理总局",
+    "public_date": "2024-06",
+    "penalty_amount_wanyuan": 850.0,
+    "violation_facts": "未能有效穿透识别底层资产；理财信息披露不规范。",
+    "business_scopes": ["wealth_investment", "wealth_agency"],
+    "related_clause_ids": ["REG-02-ART43-P2"]
+  },
+  {
+    "penalty_id": "PEN-04",
+    "decision_doc_no": "金罚决字〔2025〕序列",
+    "penalized_entity": "交银理财有限责任公司",
+    "authority": "国家金融监督管理总局",
+    "public_date": "2025-02-08",
+    "penalty_amount_wanyuan": 1750.0,
+    "violation_facts": "理财产品信息披露不规范，理财业务投后管理勤勉尽职义务履行不到位，罚款1750万元。",
+    "business_scopes": ["wealth_investment"],
+    "related_clause_ids": ["REG-04-ART03"]
+  },
+  {
+    "penalty_id": "PEN-05",
+    "decision_doc_no": "金罚决字〔2025〕序列",
+    "penalized_entity": "上海浦东发展银行股份有限公司",
+    "authority": "国家金融监督管理总局",
+    "public_date": "2025-12-19",
+    "penalty_amount_wanyuan": 1560.0,
+    "violation_facts": "相关理财、代销等业务管理不审慎，员工管理不到位，罚款1560万元。",
+    "business_scopes": ["wealth_agency"],
+    "related_clause_ids": ["REG-02-ART43-P2"]
+  }
+]

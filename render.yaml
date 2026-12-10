@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: shucubed-fincp
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    domains:
+      - fincp.shucubed.xyz

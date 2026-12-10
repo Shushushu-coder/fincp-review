@@ -1,0 +1,24 @@
+name: Demo container
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fincp-demo .
+      - name: Check that the public demo starts without keys
+        run: |
+          docker run --detach --name fincp-demo --publish 127.0.0.1:8000:8000 fincp-demo
+          curl --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/healthz
+          curl --fail http://127.0.0.1:8000/api/bootstrap | jq -e '.public_demo and (.preset_samples | length > 0)'
+          curl --fail --silent http://127.0.0.1:8000/ | grep '金融消费者权益保护智能审查工作台'
+      - if: failure()
+        run: docker logs fincp-demo

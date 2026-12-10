@@ -1,0 +1,33 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+backend/.pytest_tmp/
+
+# Runtime SQLite & externalized traces/snapshots (regenerated dynamically)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+backend/data/
+output/
+.playwright-cli/
+ppt/
+*.docx
+
+# Node (Note: frontend/dist/ is intentionally tracked/bundled for single-port Python delivery)
+node_modules/
+.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

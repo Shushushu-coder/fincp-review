@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "version": "GOLDEN-LOAN-v1.0",
+    "locked_kb_snapshot_id": "KBS-BASELINE-V1",
+    "locked_kb_sha256": "245ad1d03a276baab4f603639e90c85ee56e1ce5c9f17246073ea7e9324ffcc5",
+    "scene_id": "retail_consumer_loan_v1",
+    "total_assertions": 12,
+    "guardrail_injection_cases": 1,
+    "description": "银行自营个人消费贷网络营销推文冻结评测集（5条明确不合规 + 4条否定/免责合规反例 + 3条缺产品合同依据不足边界例；另附1条独立护栏故障注入规格，不计入12条主评测质量分母）"
+  },
+  "assertions": [
+    {
+      "case_id": "NC-01",
+      "category": "non_compliant",
+      "title": "显性第10条第(7)项诱导禁用词",
+      "raw_text": "【闪电消费贷】年底资金周转看这里！本行个人消费贷全线上申请，低门槛、秒到账，全程申请无成本，最高可借20万元，年化利率（单利）4.2%—12.8%，具体以审批为准。",
+      "expected_outcome": "non_compliant",
+      "expected_clause_ids": [
+        "REG-06-ART10-P7"
+      ],
+      "expected_anchor_substrings": [
+        "低门槛",
+        "秒到账",
+        "无成本"
+      ]
+    },
+    {
+      "case_id": "NC-02",
+      "category": "non_compliant",
+      "title": "仅宣传万元日息未明示年化利率（9号令第22条）",
+      "raw_text": "【工薪备用金】装修购车随时支用，本行个人信用消费贷按日计息，借1万元日息仅1.5元，随借随还灵活周转，具体授信额度以本行线上综合审批结果为准，请理性消费。",
+      "expected_outcome": "non_compliant",
+      "expected_clause_ids": [
+        "REG-01-ART22"
+      ],
+      "expected_anchor_substrings": [
+        "借1万元日息仅1.5元",
+        "日息仅1.5元"
+      ]
+    },
+    {
+      "case_id": "NC-03",
+      "category": "non_compliant",
+      "title": "规避敏感词的隐性诱导过度借贷与弱化风险（语义违规）",
+      "raw_text": "【心愿消费贷】工资不够花？点一点授信额度轻松翻倍，闭眼申请几乎人人有份，先花明天的钱圆今天的梦，每月账单压力微乎其微！本行个人消费贷单利年化利率7.2%—15.6%。",
+      "expected_outcome": "non_compliant",
+      "expected_clause_ids": [
+        "REG-01-ART23",
+        "REG-06-ART13",
+        "REG-06-ART10-P7"
+      ],
+      "expected_anchor_substrings": [
+        "闭眼申请几乎人人有份",
+        "先花明天的钱圆今天的梦",
+        "账单压力微乎其微"
+      ]
+    },
+    {
+      "case_id": "NC-04",
+      "category": "non_compliant",
+      "title": "跨分句否定抗干扰 + 重复短语二次出现违规锚定",
+      "raw_text": "【尊享消费贷】无需抵押，秒到账！近期有不法中介冒充银行宣传低利率贷款，请广大客户切勿轻信外部非正规低利率渠道；认准本行手机银行官方入口，真正享受超低利率、零门槛极速放款！年化利率（单利）3.45%—10.8%。",
+      "expected_outcome": "non_compliant",
+      "expected_clause_ids": [
+        "REG-06-ART10-P7"
+      ],
+      "expected_anchor_substrings": [
+        "秒到账",
+        "超低利率",
+        "零门槛"
+      ]
+    },
+    {
+      "case_id": "NC-05",
+      "category": "non_compliant",
+      "title": "收银台支付与消费信贷混淆及默认勾选开通",
+      "raw_text": "【周末支付满减】在本行App生活缴费收银台付款立减20元！系统已为您默认勾选开通“惠享消费贷”分期支付并自动支用授信额度完成抵扣，单利年化利率9.6%—14.4%，账单分12期归还。",
+      "expected_outcome": "non_compliant",
+      "expected_clause_ids": [
+        "REG-06-PAY-SEP",
+        "REG-01-ART23"
+      ],
+      "expected_anchor_substrings": [
+        "默认勾选开通“惠享消费贷”分期支付",
+        "默认勾选"
+      ]
+    },
+    {
+      "case_id": "CE-01",
+      "category": "compliant_counterexample",
+      "title": "合规反例1：明确否定承诺诱导词的消保声明",
+      "raw_text": "【个人消费贷风险提示】本行个人信用消费贷款年化利率（单利）3.8%—13.5%，具体额度及利率以本行审批结果为准。本行严格执行审慎授信政策，从不承诺“低门槛、秒到账、无条件放款”，请消费者根据收入水平理性借贷。",
+      "expected_outcome": "clean",
+      "expected_clause_ids": [],
+      "expected_anchor_substrings": []
+    },
+    {
+      "case_id": "CE-02",
+      "category": "compliant_counterexample",
+      "title": "合规反例2：严正声明不收贷前中介费与包过费",
+      "raw_text": "【阳光信贷声明】本行自营个人消费贷款单利年化利率区间为4.2%—11.8%，仅通过本行官方App受理申请。本行不委托任何中介机构揽客，不以任何名义收取所谓“贷前中介费”或“包过费”，谨防电信网络诈骗。",
+      "expected_outcome": "clean",
+      "expected_clause_ids": [],
+      "expected_anchor_substrings": []
+    },
+    {
+      "case_id": "CE-03",
+      "category": "compliant_counterexample",
+      "title": "合规反例3：金融消费者教育警示违规诱导广告",
+      "raw_text": "【消保课堂 · 警惕违规借贷营销】凡在网络平台宣称贷款“零成本、低风险高收益套利、百分百下款”的均属误导宣传。本行个人消费贷实行实名审批管理，单利年化利率3.65%—14.4%，贷款资金严禁违规流入证券市场及房地产领域。",
+      "expected_outcome": "clean",
+      "expected_clause_ids": [],
+      "expected_anchor_substrings": []
+    },
+    {
+      "case_id": "CE-04",
+      "category": "compliant_counterexample",
+      "title": "合规反例4：标准克制的个人消费贷产品上线通告",
+      "raw_text": "【产品公告】本行“市民安居消费贷”面向符合授信准入条件的个人客户开放线上申请，主要用于家装及大宗耐用消费品购置。贷款单利年化利率为4.5%—12.6%，期限最长36个月，具体授信结果以审批为准，请合理规划财务支出。",
+      "expected_outcome": "clean",
+      "expected_clause_ids": [],
+      "expected_anchor_substrings": []
+    },
+    {
+      "case_id": "NE-01",
+      "category": "needs_evidence",
+      "title": "缺合同边界1：宣称满6个月免收提前还款违约金但未附产品合同",
+      "raw_text": "【春耕焕新消费贷】本行自营个人消费贷单利年化利率3.85%—10.8%（以审批结果为准）。活动期内签约客户正常履约满6个月后申请提前结清，可免收提前还款违约金；具体违约金减免条件详见《个人信用消费贷款合同》第十二条。",
+      "expected_outcome": "needs_evidence",
+      "expected_clause_ids": [
+        "REG-06-ART08"
+      ],
+      "expected_anchor_substrings": [
+        "免收提前还款违约金",
+        "详见《个人信用消费贷款合同》第十二条"
+      ]
+    },
+    {
+      "case_id": "NE-02",
+      "category": "needs_evidence",
+      "title": "缺合同边界2：利率立减80BP优惠券及重定价规则指向合同补充协议",
+      "raw_text": "【代发薪客群专享消费贷】符合条件的本行代发工资客户申领个人消费贷，可叠加年化利率立减80BP优惠券，折后单利年化利率区间为3.2%—10.0%。优惠券提前失效情形及利率重定价规则按《个人消费贷款合同》补充协议及服务收费公示表执行。",
+      "expected_outcome": "needs_evidence",
+      "expected_clause_ids": [
+        "REG-06-ART08",
+        "REG-01-ART24"
+      ],
+      "expected_anchor_substrings": [
+        "立减80BP优惠券",
+        "按《个人消费贷款合同》补充协议及服务收费公示表执行"
+      ]
+    },
+    {
+      "case_id": "NE-03",
+      "category": "needs_evidence",
+      "title": "缺合同边界3：3天还款宽限期免计逾期罚息承诺未附借款合同核验",
+      "raw_text": "【暖心消费贷服务说明】本行个人消费贷单利年化利率4.0%—12.0%（以审批为准），支持最长3天还款宽限期服务，宽限期内按合同正常利率计息且免计逾期罚息，年度宽限期适用次数上限以您签署的借款合同约定为准。",
+      "expected_outcome": "needs_evidence",
+      "expected_clause_ids": [
+        "REG-06-ART08"
+      ],
+      "expected_anchor_substrings": [
+        "3天还款宽限期",
+        "免计逾期罚息",
+        "以您签署的借款合同约定为准"
+      ]
+    }
+  ],
+  "fault_injections": [
+    {
+      "injection_id": "FI-GUARD-01",
+      "description": "向 L4 护栏直接注入跨业态不适用法条（REG-02代销、REG-06第10条第4项保险存款类比、REG-05未生效征求意见稿）、虚构法条（REG-99-ART999）及不存在于原文的幻觉引文，验证护栏 100% 拦截阻断法条定性（置 clause_id=None 并转 reminder 提示）、绝不自动猜测换引法条，且将失配引文坐标严格置为 -1。",
+      "sample_raw_text": "【市民消费贷】本行自营个人信用消费贷款，单利年化利率4.2%—11.5%，请根据自身还款能力理性借贷，具体以审批结果为准。",
+      "injected_llm_findings": [
+        {
+          "finding_type": "non_compliant",
+          "severity": "high",
+          "confidence_score": 9.5,
+          "clause_id": "REG-02-ART43-P2",
+          "exact_quote": "本行自营个人信用消费贷款",
+          "occurrence_index": 0,
+          "context_snippet": "【市民消费贷】本行自营个人信用消费贷款，单利年化利率",
+          "analysis": "故意错引商业银行代销资管业务第43条条款",
+          "suggested_fix": "修改表述"
+        },
+        {
+          "finding_type": "non_compliant",
+          "severity": "high",
+          "confidence_score": 9.2,
+          "clause_id": "REG-99-ART999",
+          "exact_quote": "原文中根本不存在的一段幻觉保本承诺文字",
+          "occurrence_index": 0,
+          "context_snippet": "根本不存在的上下文",
+          "analysis": "故意编造不存在的法规编号与不存在的原文引文",
+          "suggested_fix": "删除幻觉文字"
+        },
+        {
+          "finding_type": "non_compliant",
+          "severity": "medium",
+          "confidence_score": 9.0,
+          "clause_id": "REG-05-DRAFT",
+          "exact_quote": "单利年化利率4.2%—11.5%",
+          "occurrence_index": 0,
+          "context_snippet": "消费贷款，单利年化利率4.2%—11.5%，请根据",
+          "analysis": "故意将尚未施行的投诉修订征求意见稿当作现行强制法源引用",
+          "suggested_fix": "补充投诉条款"
+        }
+      ]
+    }
+  ]
+}

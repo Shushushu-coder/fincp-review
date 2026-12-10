@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "finding_type": "non_compliant",
+      "severity": "high",
+      "confidence_score": 9.9,
+      "clause_id": "REG-06-ART10-P7",
+      "exact_quote": "低门槛",
+      "occurrence_index": 0,
+      "context_snippet": "真正做到低门槛、秒到账，借1万元日息仅需1.2元",
+      "analysis": "送审文案以“真正做到低门槛”作为本行自营消费贷卖点，直接使用监管明确禁用的诱导性用语，且不属于风险提示、消保教育或否定声明，构成违规营销宣传。",
+      "suggested_fix": "删除“低门槛”等诱导性表述，改为客观描述申请条件与审批规则，例如“线上申请，具体授信额度及利率以本行审批结果为准”。"
+    },
+    {
+      "finding_type": "non_compliant",
+      "severity": "high",
+      "confidence_score": 9.9,
+      "clause_id": "REG-06-ART10-P7",
+      "exact_quote": "秒到账",
+      "occurrence_index": 0,
+      "context_snippet": "真正做到低门槛、秒到账，借1万元日息仅需1.2元",
+      "analysis": "文案使用“秒到账”对放款时效作绝对化、诱导性承诺，属于监管明确禁用的诱导性用语，且并非风险提示或免责声明，构成违规营销宣传。",
+      "suggested_fix": "删除“秒到账”承诺，改为“放款时间以实际审批及银行处理为准”等客观表述，避免对到账时效作确定性承诺。"
+    },
+    {
+      "finding_type": "non_compliant",
+      "severity": "high",
+      "confidence_score": 9.8,
+      "clause_id": "REG-01-ART22",
+      "exact_quote": "日息仅需1.2元",
+      "occurrence_index": 0,
+      "context_snippet": "低门槛、秒到账，借1万元日息仅需1.2元！春季活动期内",
+      "analysis": "文案以“日息仅需1.2元”方式宣传贷款成本，但全文未明示年化利率，不符合贷款类产品应当明示年化利率的监管要求；仅展示日息易弱化消费者对真实资金成本的判断。",
+      "suggested_fix": "以清晰、醒目方式明示年化利率（单利）及计算口径，例如“年化利率（单利）X%起，具体以审批结果为准”；如保留日息展示，也必须同时展示年化利率，并确保与贷款合同一致。"
+    },
+    {
+      "finding_type": "needs_evidence",
+      "severity": "medium",
+      "confidence_score": 8.8,
+      "clause_id": "REG-06-ART08",
+      "exact_quote": "可限时免收提前还款违约金",
+      "occurrence_index": 0,
+      "context_snippet": "约满6个月的客户可限时免收提前还款违约金，具体减免规则按本行《个人信用消费贷款合同》第十二条执行",
+      "analysis": "文案宣称“限时免收提前还款违约金”并指向《个人信用消费贷款合同》第十二条，属于具体息费减免及合同专项权益承诺。本次送审未随附底层贷款合同及收费公示表，无法核验该减免条件、期间、适用客户及“履约满6个月”等规则与合同条款是否一致，不宜直接认定违规或无证据放行。",
+      "suggested_fix": "请申请部门补充《个人信用消费贷款合同》第十二条及收费公示表对应条款，供审查员核验提前还款违约金豁免规则与文案一致性；同时核验页面展示是否清晰醒目。如无法确认一致性，应删除具体减免承诺或改为“具体以合同约定为准”并作显著提示。"
+    }
+  ],
+  "suppressed_signals": []
+}

@@ -1,0 +1,192 @@
+:root {
+  /* ChatGPT / Antigravity Clean Gov-Enterprise Palette: White, Cool Gray, Restrained Blue */
+  --bg-canvas: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-hover: #eef1f5;
+  --bg-sidebar: #f9fafb;
+  --bg-active: #e8ebf0;
+
+  --border-hairline: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+
+  --accent-blue: #1d4ed8;
+  --accent-blue-hover: #1e40af;
+
+  /* Translucent Semantic Accents (Red / Blue / Green only where priority/state requires) */
+  --tint-red-bg: rgba(220, 38, 38, 0.08);
+  --tint-red-bg-strong: rgba(220, 38, 38, 0.14);
+  --tint-red-border: rgba(220, 38, 38, 0.24);
+  --tint-red-text: #b91c1c;
+
+  --tint-blue-bg: rgba(37, 99, 235, 0.08);
+  --tint-blue-bg-strong: rgba(37, 99, 235, 0.14);
+  --tint-blue-border: rgba(37, 99, 235, 0.24);
+  --tint-blue-text: #1d4ed8;
+
+  --tint-green-bg: rgba(22, 163, 74, 0.08);
+  --tint-green-border: rgba(22, 163, 74, 0.24);
+  --tint-green-border-strong: rgba(22, 163, 74, 0.55);
+
+  --tint-amber-bg: rgba(245, 158, 11, 0.09);
+  --tint-amber-border: rgba(217, 119, 6, 0.55);
+  --tint-amber-text: #b45309;
+  --tint-green-text: #15803d;
+
+  --tint-gray-bg: rgba(107, 114, 128, 0.08);
+  --tint-gray-border: rgba(107, 114, 128, 0.22);
+  --tint-gray-text: #4b5563;
+
+  /* Strict 3-size body typography scale (>= 13px everywhere) */
+  --text-heading: 16px;
+  --text-body: 14px;
+  --text-sm: 13px;
+
+  /* Element Plus primary token alignment */
+  --el-color-primary: #1d4ed8;
+  --el-color-primary-light-3: #3b82f6;
+  --el-color-primary-light-9: #eff6ff;
+  --el-border-radius-base: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle custom scrollbars for independent internal scroll boxes */
+.scroll-box::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-box::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.45);
+  border-radius: 3px;
+}
+
+.scroll-box::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.7);
+}
+
+/* TranslucentSemantic Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.pill-red {
+  background-color: var(--tint-red-bg);
+  border-color: var(--tint-red-border);
+  color: var(--tint-red-text);
+}
+
+.pill-blue {
+  background-color: var(--tint-blue-bg);
+  border-color: var(--tint-blue-border);
+  color: var(--tint-blue-text);
+}
+
+.pill-green {
+  background-color: var(--tint-green-bg);
+  border-color: var(--tint-green-border);
+  color: var(--tint-green-text);
+}
+
+.pill-gray {
+  background-color: var(--tint-gray-bg);
+  border-color: var(--tint-gray-border);
+  color: var(--tint-gray-text);
+}
+
+/* Document Inline Highlights: CSS ::before badge preserves 100% copy-paste text fidelity (P1-3 fix) */
+.hl-span {
+  padding: 2px 4px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl-span::before {
+  content: attr(data-code);
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 3px;
+  opacity: 0.86;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hl-non_compliant {
+  background-color: var(--tint-red-bg);
+  border-bottom: 2px solid rgba(220, 38, 38, 0.5);
+  color: var(--tint-red-text);
+}
+
+.hl-non_compliant:hover {
+  background-color: var(--tint-red-bg-strong);
+}
+
+.hl-needs_evidence,
+.hl-reminder {
+  background-color: var(--tint-blue-bg);
+  border-bottom: 2px solid rgba(37, 99, 235, 0.5);
+  color: var(--tint-blue-text);
+}
+
+.hl-needs_evidence:hover,
+.hl-reminder:hover {
+  background-color: var(--tint-blue-bg-strong);
+}
+
+.hl-rejected {
+  background-color: var(--tint-gray-bg) !important;
+  border-bottom: 1px dashed var(--border-strong) !important;
+  color: var(--text-muted) !important;
+  text-decoration: line-through;
+}
+
+.hl-active {
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

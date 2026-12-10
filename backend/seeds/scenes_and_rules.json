@@ -1,0 +1,150 @@
+{
+  "scene": {
+    "scene_id": "retail_consumer_loan_v1",
+    "scene_name": "银行自营渠道 · 个人消费贷营销推文",
+    "business_domain": "retail_loan",
+    "channel_type": "self_operated_online",
+    "allowed_scopes": [
+      "general_banking_cp",
+      "retail_loan",
+      "network_marketing"
+    ],
+    "required_attachments": [
+      {
+        "code": "product_contract",
+        "name": "《个人信用消费贷款合同》"
+      },
+      {
+        "code": "fee_schedule",
+        "name": "《服务收费项目及价格公示表》"
+      }
+    ],
+    "default_rectification_deadline": "3 个工作日",
+    "manual_check_notice": "注：纯文本自动审查无法验证最终投放页面（海报/H5/推文排版）的字号、颜色对比度等版式显著性要求，签发前须经消保审查员人工核对实际投放样稿。",
+    "confidence_threshold": 8.0
+  },
+  "rules": [
+    {
+      "rule_id": "RULE-LOAN-LEX-01",
+      "scene_id": "retail_consumer_loan_v1",
+      "rule_name": "网络营销禁用诱导性用语检测（第10条第7项）",
+      "operator_type": "lexicon",
+      "pattern_config": {
+        "keywords": [
+          "低风险",
+          "低门槛",
+          "零门槛",
+          "秒到账",
+          "秒批",
+          "秒放款",
+          "高收益",
+          "低利率",
+          "超低利率",
+          "无成本",
+          "零成本",
+          "无条件放款",
+          "百分百下款",
+          "包过"
+        ],
+        "subclause_negation_cues": [
+          "不承诺",
+          "从不承诺",
+          "绝不承诺",
+          "不保证",
+          "并非",
+          "绝非",
+          "切勿轻信",
+          "严禁",
+          "不得",
+          "警惕",
+          "凡宣称",
+          "所谓",
+          "不提供"
+        ]
+      },
+      "target_clause_id": "REG-06-ART10-P7",
+      "related_penalty_id": "PEN-06",
+      "default_finding_type": "non_compliant",
+      "severity": "high",
+      "is_enabled": true
+    },
+    {
+      "rule_id": "RULE-LOAN-LEX-02",
+      "scene_id": "retail_consumer_loan_v1",
+      "rule_name": "贷前收费与零费用绝对化误导表述检测",
+      "operator_type": "lexicon",
+      "pattern_config": {
+        "keywords": [
+          "免一切费用",
+          "没有任何费用",
+          "包过费",
+          "贷前中介费"
+        ],
+        "subclause_negation_cues": [
+          "不收取",
+          "不以任何名义收取",
+          "不委托",
+          "切勿轻信",
+          "警惕",
+          "严禁收取",
+          "所谓"
+        ]
+      },
+      "target_clause_id": "REG-01-ART23",
+      "related_penalty_id": "PEN-07",
+      "default_finding_type": "non_compliant",
+      "severity": "medium",
+      "is_enabled": true
+    },
+    {
+      "rule_id": "RULE-LOAN-APR-01",
+      "scene_id": "retail_consumer_loan_v1",
+      "rule_name": "贷款类营销必含年化利率披露检查（9号令第22条）",
+      "operator_type": "disclosure",
+      "pattern_config": {
+        "trigger_patterns": [
+          "日息[低至仅]?\\s*[0-9.]+",
+          "日利率[低至仅]?\\s*[0-9.%‰‱]+",
+          "月息[低至仅]?\\s*[0-9.%‰]+",
+          "月利率[低至仅]?\\s*[0-9.%‰]+",
+          "万元日息[^，。！？；\\n]{0,12}",
+          "每天利息[^，。！？；\\n]{0,12}"
+        ],
+        "required_patterns": [
+          "年化利率",
+          "年化（单利）",
+          "单利年化"
+        ]
+      },
+      "target_clause_id": "REG-01-ART22",
+      "related_penalty_id": "PEN-06",
+      "default_finding_type": "non_compliant",
+      "severity": "high",
+      "is_enabled": true
+    },
+    {
+      "rule_id": "RULE-LOAN-REQ-01",
+      "scene_id": "retail_consumer_loan_v1",
+      "rule_name": "涉及底层合同息费/违约金/宽限期条款一致性核验线索（网络营销办法第8条）",
+      "operator_type": "prerequisite",
+      "pattern_config": {
+        "contract_bound_patterns": [
+          "免收提前还款违约金",
+          "免计逾期罚息",
+          "立减\\s*[0-9]+\\s*BP",
+          "利率优惠券",
+          "还款宽限期",
+          "按[^，。；\\n]{0,15}贷款合同[^，。；\\n]{0,10}执行",
+          "详见[^，。；\\n]{0,15}贷款合同[^，。；\\n]{0,12}",
+          "以您签署的借款合同约定为准"
+        ],
+        "required_material_role": "product_contract"
+      },
+      "target_clause_id": "REG-06-ART08",
+      "related_penalty_id": "PEN-07",
+      "default_finding_type": "needs_evidence",
+      "severity": "medium",
+      "is_enabled": true
+    }
+  ]
+}
